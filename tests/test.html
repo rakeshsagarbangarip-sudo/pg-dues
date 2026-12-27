@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PG Dues · Tests</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap between">
+        <strong class="brand">PG Dues</strong><a href="../">Open register</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-title">
+        <h1>Payment and storage tests</h1>
+        <p class="date">Refresh to run again. These checks use fictional data in memory.</p>
+      </div>
+      <p id="result" class="status soon" role="status">
+        Loading tests… Open through the local server.
+      </p>
+      <section class="register">
+        <h2 class="filters flex">Payment rules</h2>
+        <ol id="payments"></ol>
+      </section>
+      <section class="register">
+        <h2 class="filters flex">Storage</h2>
+        <ol id="storage-tests"></ol>
+      </section>
+    </main>
+    <script type="module">
+      import { paymentTests } from './payments.test.js';
+      import { storageTests } from './storage.test.js';
+
+      let passed = 0;
+      let failed = 0;
+      function equal(actual, expected) {
+        if (!Object.is(actual, expected)) {
+          throw new Error(
+            `Expected ${JSON.stringify(expected)}, received ${JSON.stringify(actual)}`
+          );
+        }
+      }
+      function runSuite(listId, suite) {
+        const list = document.getElementById(listId);
+        suite((name, check) => {
+          const line = document.createElement('li');
+          line.className = 'entry flex';
+          const badge = document.createElement('span');
+          let message = name;
+          try {
+            check(equal);
+            badge.className = 'status paid';
+            badge.textContent = 'Pass';
+            passed++;
+          } catch (error) {
+            badge.className = 'status late';
+            badge.textContent = 'Fail';
+            message += ' — ' + error.message;
+            failed++;
+          }
+          line.append(badge, message);
+          list.append(line);
+        });
+      }
+
+      runSuite('payments', paymentTests);
+      runSuite('storage-tests', storageTests);
+      const result = document.getElementById('result');
+      result.className = failed ? 'status late' : 'status paid';
+      result.textContent = `${passed} passed, ${failed} failed`;
+    </script>
+  </body>
+</html>

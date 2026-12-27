@@ -1,0 +1,24 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
+.env
+.env.*
+node_modules/
+
+# Local notes, exports and recordings stay outside the public demo.
+[Ee]vidence/
+[Pp]rivate/
+*[Tt]ranscript*
+*[Ii]nterview*
+*.pdf
+*.m4a
+*.mp3
+*.wav
+*.mov
+*.mp4
+*.zip
+*.csv
+*.xlsx

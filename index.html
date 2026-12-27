@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#4540bd" />
+    <title>PG Dues · Rent register</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <p class="startup" id="startup" role="status">
+      Opening PG Dues… If this message stays here, serve the PG-Dues folder locally and open
+      <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>. See README.md for instructions.
+    </p>
+    <header>
+      <div class="wrap between">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#5045cd" />
+            <path fill="#fff" d="M8 31V13l14-6v24h-5v-6h-4v6z" />
+            <path fill="#b6b1ff" d="M24 14l8 3v14h-8z" />
+            <path
+              stroke="#5045cd"
+              stroke-width="2.8"
+              d="M12 16h2.5m2 0H19m-7 4.5h2.5m2 0H19M26 21h3m-3 5h3"
+            />
+            <circle cx="29" cy="10" r="3.2" fill="#ffd586" />
+          </svg>
+          PG Dues <span class="tag">Demo data</span>
+        </div>
+        <div class="tools">
+          <button data-do="guide" aria-label="How it works" title="How it works">
+            <svg class="i"><use href="./assets/icons/sprite.svg#info" /></svg
+            ><span>How it works</span>
+          </button>
+          <button class="reset" data-do="reset" aria-label="Reset demo" title="Reset demo">
+            <svg class="i"><use href="./assets/icons/sprite.svg#reset" /></svg
+            ><span>Reset demo</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="between page-title">
+        <div>
+          <h1>Rent register</h1>
+          <div class="date">
+            <svg class="i"><use href="./assets/icons/sprite.svg#calendar" /></svg
+            ><time id="date"></time>
+          </div>
+        </div>
+        <div class="register-controls flex">
+          <label class="picker month-picker">
+            <svg class="i"><use href="./assets/icons/sprite.svg#calendar" /></svg>
+            <select id="monthFilter" aria-label="Billing month filter">
+              <option value="">All months</option>
+            </select>
+          </label>
+          <button class="btn primary" data-do="add">
+            <svg class="i"><use href="./assets/icons/sprite.svg#plus" /></svg>Add rent
+          </button>
+        </div>
+      </div>
+      <div class="banner" aria-label="Rent totals">
+        <section>
+          <h2>Expected rent</h2>
+          <div id="total" class="amount"></div>
+          <p id="recordCount"></p>
+        </section>
+        <section>
+          <h2>Collected</h2>
+          <div id="collected" class="amount"></div>
+          <div class="flex">
+            <div class="track"><div class="fill" id="progress"></div></div>
+            <span id="pct"></span>
+          </div>
+        </section>
+        <section>
+          <h2>Outstanding</h2>
+          <div id="outstanding" class="amount"></div>
+          <p id="due-now"></p>
+        </section>
+        <!-- Decorative building illustration -->
+        <svg
+          class="scene"
+          viewBox="0 0 420 180"
+          preserveAspectRatio="xMaxYMax meet"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="sun" x2="0" y2="1">
+              <stop stop-color="#ffdf9e" />
+              <stop offset="1" stop-color="#ffafa2" />
+            </linearGradient>
+            <linearGradient id="facade" x2=".1" y2="1">
+              <stop stop-color="#fff5eb" />
+              <stop offset="1" stop-color="#e9ddff" />
+            </linearGradient>
+            <g id="windows">
+              <rect width="26" height="31" fill="#6962c3" />
+              <rect width="22" height="29" y="2" x="2" fill="#ffca90" />
+              <rect width="10" height="29" y="2" x="14" fill="#fff1c7" />
+              <path stroke="#7266c7" stroke-width="2" d="M13 0v31" />
+            </g>
+            <g id="floor">
+              <use href="#windows" x="10" y="8" />
+              <use href="#windows" x="52" y="8" />
+              <path d="M-3 30h94v11H-3z" fill="#413c95" opacity=".28" />
+              <path
+                d="M-3 39h94M-3 29h94m-92 0v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10"
+                stroke="#484494"
+                stroke-width="1.7"
+              />
+              <rect x="-5" y="40" width="98" height="5" fill="#fff6f1" />
+              <rect x="-5" y="45" width="98" height="3" fill="#9584d8" />
+            </g>
+            <g id="sidewindows" fill="#5c53ae">
+              <path d="M0 0h12v22H0zM22 0h12v22H22z" />
+              <path d="M6 1v21M28 1v21" stroke="#aa99e6" stroke-width="2" />
+            </g>
+            <g id="tree">
+              <path d="M17 0C6 0-2 38 1 51s11 16 16 16 14-2 17-16S28 0 17 0" fill="#343985" />
+              <path d="M17 0v67C12 67 3 65 1 51S6 0 17 0" fill="#5754ab" />
+              <path
+                d="M17 18v66M6 39l11 12 11-13M17 33l6-7"
+                fill="none"
+                stroke="#272a70"
+                stroke-width="2"
+              />
+            </g>
+          </defs>
+          <circle cx="224" cy="130" r="143" fill="#fff" opacity=".043" />
+          <circle cx="224" cy="130" r="110" fill="#fff" opacity=".06" />
+          <circle cx="149" cy="85" r="47" fill="url(#sun)" />
+          <g fill="#eceaff" opacity=".6">
+            <path d="M58 82q2-9 12-8 6-18 24-7 15-2 21 9 15-1 17 6z" />
+            <path d="M308 55q2-7 13-7 10-18 26-6 11-4 16 6 10 0 13 7z" />
+          </g>
+          <path
+            d="M36 180v-49h32v-21h25v16h19V97h26v28h31v55m158 0v-75h24V86h28v33h14V69h27v111"
+            fill="#4946b7"
+            opacity=".52"
+          />
+          <path
+            d="M82 35q6-1 9 4 3-6 10-7m11-11q4-1 7 3 2-4 7-5m220 5q5 0 8 5 2-5 8-5"
+            stroke="#302f80"
+            stroke-linecap="round"
+            stroke-width="1.7"
+            fill="none"
+          />
+          <use href="#tree" x="121" y="91" />
+          <path fill="#af9be6" d="M147 84h52v96h-52z" />
+          <path d="M141 80h62v7h-62z" fill="#e9dfff" />
+          <use href="#sidewindows" x="157" y="96" />
+          <use href="#sidewindows" x="157" y="136" />
+          <path fill="#444294" d="M225 18h24v21h-24zM221 16h32v4h-32z" />
+          <path
+            stroke="#e1dafd"
+            fill="none"
+            stroke-width="2"
+            d="M185 38V25h36v14m-27-14v14m9-14v14m9-14v14M258 39V25h58v14m-45-14v14m13-14v14m13-14v14m13-14v14"
+          />
+          <rect x="183" y="37" width="88" height="143" fill="url(#facade)" />
+          <path fill="#b1a3ed" d="M271 37h52v143h-52z" />
+          <path fill="#6359b5" d="M271 42h52v5h-52zm0 46h52v5h-52zm0 43h52v5h-52z" />
+          <path fill="#d3c4fc" d="M271 36h57v7h-57zm0 47h57v5h-57zm0 43h57v5h-57z" />
+          <path fill="#fff7f2" d="M178 36h98v7h-98z" />
+          <use href="#sidewindows" x="282" y="54" />
+          <use href="#sidewindows" x="282" y="97" />
+          <use href="#sidewindows" x="282" y="142" />
+          <use href="#floor" x="183" y="43" />
+          <use href="#floor" x="183" y="86" />
+          <path d="M210 180v-38h34v38" fill="#484398" />
+          <path d="M214 180v-34h26v34" fill="#ffcc93" />
+          <path d="M227 146v34m-26-38h52" stroke="#544398" stroke-width="3" />
+          <use href="#tree" transform="translate(315 70) scale(1.36)" />
+          <use href="#tree" transform="translate(360 102) scale(.92)" />
+          <use href="#tree" transform="translate(97 129) scale(.67)" />
+          <g fill="#353281">
+            <path d="M36 180q4-9 20-8 12-27 40-10 13-10 31-3 14-24 32-8 8-4 16 3 19-5 24 26z" />
+            <path
+              d="M254 180q2-15 12-14 13-22 36-10 4-17 22-12 13 1 19 13 12-6 17 0 12-15 29-6 7-22 31-20v49z"
+            />
+          </g>
+          <path
+            d="M115 180q12-18 31-12 10-14 27-7 7-6 15-3 12 0 14 22m95 0q10-15 30-9 6-10 17-8 11-23 32 3 16-9 29 14"
+            fill="#272864"
+          />
+        </svg>
+      </div>
+      <div class="register">
+        <div class="filters between">
+          <div id="tabs" class="tabs" role="group" aria-label="Filter rent status"></div>
+          <div class="flex refinements">
+            <label class="picker">
+              <select id="deadlineFilter" aria-label="Filter by due date">
+                <option value="all">Any due date</option>
+                <option value="late">Overdue</option>
+                <option value="today">Due today</option>
+                <option value="now">Due now</option>
+                <option value="soon">Upcoming</option>
+              </select>
+            </label>
+            <label class="search"
+              ><svg class="i"><use href="./assets/icons/sprite.svg#search" /></svg>
+              <input
+                type="search"
+                id="query"
+                placeholder="Search records"
+                aria-label="Search by name, room, bed or month"
+              />
+            </label>
+          </div>
+        </div>
+        <div class="subtotal" id="subtotal" role="status"></div>
+        <table aria-label="Residents and their rent balances">
+          <thead>
+            <tr>
+              <th>Rent record</th>
+              <th>Due date</th>
+              <th class="num">Rent</th>
+              <th class="num">Received</th>
+              <th class="num">Balance</th>
+              <th class="status-cell">Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" class="empty" hidden>
+          <h3>No matching rent records</h3>
+          <p class="muted">Try a different name, room, bed or filter.</p>
+          <button class="btn" data-do="clear">Clear filters</button>
+        </div>
+      </div>
+      <footer class="flex">
+        <svg class="i"><use href="./assets/icons/sprite.svg#device" /></svg
+        ><span id="storage">Saved in this browser only. Use fictional details.</span>
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="heading"></dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <noscript>Enable JavaScript to use this demo.</noscript>
+  </body>
+</html>
