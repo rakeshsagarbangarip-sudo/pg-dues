@@ -4,7 +4,7 @@ PG Dues helps a paying guest (PG) accommodation manager answer two questions at 
 
 A resident can pay in instalments, and two residents with the same balance can have different deadlines. PG Dues keeps a separate payment history and due date for each monthly bill.
 
-<!-- live-links -->
+[**Open the live demo**](https://rakeshsagarbangarip-sudo.github.io/pg-dues/) · [Run the browser tests](https://rakeshsagarbangarip-sudo.github.io/pg-dues/tests/test.html)
 
 > **Prototype for fictional data only.** Every payment is entered manually. The demo cannot receive money, verify a transfer or send a message.
 
